@@ -1,0 +1,28 @@
+@model UniVolunteer.Web.Models.Event
+@{
+    ViewData["Title"] = "Event Details";
+}
+
+<h2>@Model.Title</h2>
+<p>@Model.Description</p>
+<p><strong>NGO:</strong> @Model.Ngo?.Name</p>
+<p><strong>Start:</strong> @Model.StartDate</p>
+<p><strong>End:</strong> @Model.EndDate</p>
+<p><strong>Capacity:</strong> @Model.Capacity</p>
+<p><strong>Confirmed:</strong> @ViewBag.ConfirmedCount</p>
+
+<h4>Registrations</h4>
+<table class="table table-sm">
+    <thead><tr><th>Volunteer</th><th>Status</th></tr></thead>
+    <tbody>
+    @foreach (var r in Model.Registrations)
+    {
+        <tr>
+            <td>@(r.VolunteerProfile?.FullName)</td>
+            <td>@r.Status</td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+

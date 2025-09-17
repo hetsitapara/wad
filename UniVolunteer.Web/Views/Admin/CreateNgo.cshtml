@@ -1,0 +1,49 @@
+@model UniVolunteer.Web.Models.Ngo
+@{
+    ViewData["Title"] = "Create NGO";
+}
+
+<h2>Create NGO</h2>
+
+<form asp-action="CreateNgo" method="post">
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="Address" class="form-label"></label>
+            <input asp-for="Address" class="form-control" />
+        </div>
+        <div class="col-md-6 mb-3">
+            <label asp-for="ContactPerson" class="form-label"></label>
+            <input asp-for="ContactPerson" class="form-control" />
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="ContactEmail" class="form-label"></label>
+            <input asp-for="ContactEmail" class="form-control" />
+        </div>
+        <div class="col-md-6 mb-3">
+            <label asp-for="ContactPhone" class="form-label"></label>
+            <input asp-for="ContactPhone" class="form-control" />
+        </div>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Admin Email</label>
+        <select class="form-select" name="adminEmail" asp-items="new SelectList((IEnumerable<Microsoft.AspNetCore.Identity.IdentityUser>)ViewBag.Users, nameof(Microsoft.AspNetCore.Identity.IdentityUser.Email), nameof(Microsoft.AspNetCore.Identity.IdentityUser.Email))"></select>
+        <small class="form-text text-muted">Select the user who will administrate this NGO.</small>
+    </div>
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a asp-action="Ngos" class="btn btn-secondary">Back</a>
+</form>
+
+<partial name="_ValidationScriptsPartial" />
+
+

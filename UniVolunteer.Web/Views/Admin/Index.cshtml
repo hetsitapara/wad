@@ -1,0 +1,40 @@
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<h2>Admin Dashboard</h2>
+
+<div class="row">
+    <div class="col-md-3">
+        <div class="card"><div class="card-body">NGOs: <strong>@ViewBag.TotalNgos</strong></div></div>
+    </div>
+    <div class="col-md-3">
+        <div class="card"><div class="card-body">Events: <strong>@ViewBag.TotalEvents</strong></div></div>
+    </div>
+    <div class="col-md-3">
+        <div class="card"><div class="card-body">Volunteers: <strong>@ViewBag.TotalVolunteers</strong></div></div>
+    </div>
+    <div class="col-md-3">
+        <div class="card"><div class="card-body">Registrations: <strong>@ViewBag.TotalRegistrations</strong></div></div>
+    </div>
+</div>
+
+<hr />
+<h3>Top Causes / Popular Events (Chart)</h3>
+<canvas id="popularChart" height="120"></canvas>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+<script>
+    (async function(){
+        const res = await fetch('/Reports/PopularEvents');
+        const data = await res.json();
+        new Chart(document.getElementById('popularChart'), {
+            type: 'bar',
+            data: {
+                labels: data.labels,
+                datasets: [{ label: 'Registrations', data: data.values }]
+            }
+        });
+    })();
+</script>
+
+

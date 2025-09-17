@@ -1,0 +1,65 @@
+@model IEnumerable<UniVolunteer.Web.Models.Event>
+@{
+    ViewData["Title"] = "Events";
+}
+
+<h2>Events</h2>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-info">@TempData["Message"]</div>
+}
+
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>NGO</th>
+            <th>Start</th>
+            <th>End</th>
+            <th>Capacity</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var e in Model)
+        {
+            <tr>
+                <td>@e.Title</td>
+                <td>@e.Ngo?.Name</td>
+                <td>@e.StartDate</td>
+                <td>@e.EndDate</td>
+                <td>
+                    <span class="badge bg-primary">Cap: @e.Capacity</span>
+                    @if (!string.IsNullOrEmpty(e.Cause)) { <span class="badge bg-success ms-1">@e.Cause</span> }
+                </td>
+                <td>
+                    @if (User.Identity.IsAuthenticated && (User.IsInRole("Volunteer") || User.IsInRole("NgoAdmin") || User.IsInRole("SuperAdmin")))
+                    {
+                        <a asp-controller="Events" asp-action="Register" asp-route-id="@e.Id" class="btn btn-sm btn-primary">Register</a>
+                    }
+                    <a asp-controller="Events" asp-action="Details" asp-route-id="@e.Id" class="btn btn-sm btn-outline-secondary">Details</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+    
+</table>
+
+<h3>Calendar</h3>
+<div id="calendar" style="min-height: 400px;"></div>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', async function () {
+        const calendarEl = document.getElementById('calendar');
+        const calendar = new FullCalendar.Calendar(calendarEl, {
+            initialView: 'dayGridMonth',
+            events: '/Events/Calendar'
+        });
+        calendar.render();
+    });
+</script>
+
+
